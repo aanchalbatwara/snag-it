@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SnagIt — Snag a Deal. Save Big.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,800;0,9..144,900;1,9..144,900&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red:    #E8312A;
+      --red2:   #FF4F47;
+      --yellow: #FFB703;
+      --yellow2:#FFCA3A;
+      --cream:  #FFF8EE;
+      --cream2: #FFF3E0;
+      --dark:   #1A0A00;
+      --muted:  #7A5C3A;
+      --green:  #2A9D3F;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 56px 24px 64px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* ── textured background ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 18% 22%, rgba(255,183,3,0.18) 0%, transparent 45%),
+        radial-gradient(circle at 82% 75%, rgba(232,49,42,0.13) 0%, transparent 45%),
+        radial-gradient(circle at 55% 10%, rgba(255,183,3,0.1) 0%, transparent 35%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── drifting emojis ── */
+    .food-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .food-bg span {
+      position: absolute;
+      opacity: 0.1;
+      animation: drift linear infinite;
+      user-select: none;
+      filter: saturate(1.4);
+    }
+    @keyframes drift {
+      0%   { transform: translateY(110vh) rotate(0deg) scale(0.8); opacity: 0; }
+      8%   { opacity: 0.1; }
+      92%  { opacity: 0.1; }
+      100% { transform: translateY(-15vh) rotate(30deg) scale(1.1); opacity: 0; }
+    }
+
+    /* ── logo ── */
+    .logo {
+      position: absolute;
+      top: 32px; left: 48px;
+      font-family: 'Fraunces', serif;
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--red);
+      letter-spacing: -0.5px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .logo-dot {
+      width: 8px; height: 8px;
+      background: var(--yellow);
+      border-radius: 50%;
+      box-shadow: 0 0 8px rgba(255,183,3,0.6);
+    }
+
+    /* ── card ── */
+    .card {
+      position: relative;
+      z-index: 2;
+      background: #fff;
+      border-radius: 36px;
+      padding: 56px 52px 52px;
+      max-width: 600px;
+      width: 100%;
+      text-align: center;
+      box-shadow:
+        0 0 0 1.5px rgba(232,49,42,0.15),
+        0 3px 0 var(--red),
+        0 6px 0 rgba(232,49,42,0.35),
+        0 32px 96px rgba(26,10,0,0.14),
+        0 8px 32px rgba(232,49,42,0.08);
+      animation: popIn 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.85) translateY(40px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* ── plate ── */
+    .plate-wrap {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 32px;
+    }
+    .plate-ring {
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      border: 2.5px dashed rgba(255,183,3,0.4);
+      animation: spin 12s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .plate {
+      width: 120px;
+      height: 120px;
+      background: linear-gradient(135deg, var(--yellow) 0%, var(--yellow2) 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 62px;
+      box-shadow:
+        0 8px 32px rgba(255,183,3,0.5),
+        inset 0 -4px 12px rgba(0,0,0,0.08);
+      animation: wobble 3.5s ease-in-out infinite;
+      transition: transform 0.3s;
+      cursor: default;
+      line-height: 1;
+    }
+    .plate:hover { transform: scale(1.1) rotate(5deg); }
+
+    @keyframes wobble {
+      0%, 100% { transform: rotate(-5deg) scale(1); }
+      50%       { transform: rotate(5deg) scale(1.07); }
+    }
+
+    .deal-tag {
+      position: absolute;
+      top: -6px; right: -20px;
+      background: linear-gradient(135deg, var(--red) 0%, var(--red2) 100%);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      padding: 5px 12px;
+      border-radius: 100px;
+      transform: rotate(10deg);
+      box-shadow: 0 4px 14px rgba(232,49,42,0.45);
+      white-space: nowrap;
+      animation: tagPop 2s ease-in-out infinite;
+    }
+    @keyframes tagPop {
+      0%, 100% { transform: rotate(10deg) scale(1); }
+      50%       { transform: rotate(10deg) scale(1.08); }
+    }
+
+    /* ── headline ── */
+    h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(46px, 9vw, 76px);
+      font-weight: 900;
+      letter-spacing: -2.5px;
+      line-height: 0.96;
+      color: var(--dark);
+      margin-bottom: 18px;
+    }
+    h1 em { color: var(--red); font-style: italic; }
+    h1 .yellow {
+      color: var(--yellow);
+      -webkit-text-stroke: 1.5px #b88000;
+    }
+
+    /* ── subheading ── */
+    p.sub {
+      font-size: 16.5px;
+      color: var(--muted);
+      line-height: 1.65;
+      max-width: 400px;
+      margin: 0 auto 32px;
+    }
+
+    /* ── scrolling deal ticker ── */
+    .ticker-wrap {
+      overflow: hidden;
+      margin-bottom: 28px;
+      mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+    }
+    .ticker {
+      display: flex;
+      gap: 12px;
+      animation: ticker 22s linear infinite;
+      width: max-content;
+    }
+    .ticker:hover { animation-play-state: paused; }
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .tick-item {
+      background: var(--cream2);
+      border: 1.5px solid rgba(26,10,0,0.07);
+      border-radius: 100px;
+      padding: 7px 18px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .tick-item .pct {
+      background: var(--red);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 100px;
+    }
+
+    /* ── two-col pros ── */
+    .two-col {
+      display: flex;
+      gap: 0;
+      margin-bottom: 32px;
+      text-align: left;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1.5px solid rgba(26,10,0,0.08);
+      background: var(--cream);
+    }
+    .col { flex: 1; padding: 22px 22px 20px; }
+    .col-divider { width: 1.5px; background: rgba(26,10,0,0.07); flex-shrink: 0; }
+    .col-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 13px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .col-item {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 500;
+      line-height: 1.5;
+      margin-bottom: 8px;
+      display: flex;
+      gap: 7px;
+      align-items: flex-start;
+    }
+    .check { color: var(--green); font-weight: 800; flex-shrink: 0; margin-top: 1px; }
+
+    /* ── form ── */
+    form {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    input[type="email"] {
+      padding: 15px 22px;
+      border-radius: 100px;
+      border: 2px solid rgba(26,10,0,0.1);
+      background: var(--cream);
+      color: var(--dark);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      width: 250px;
+      outline: none;
+      transition: border 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    input[type="email"]:focus {
+      border-color: var(--red);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(232,49,42,0.1);
+    }
+    input[type="email"]::placeholder { color: #c4a882; }
+
+    button[type="submit"] {
+      padding: 15px 30px;
+      border-radius: 100px;
+      border: none;
+      background: linear-gradient(135deg, var(--red) 0%, var(--red2) 100%);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s, filter 0.2s;
+      box-shadow: 0 4px 22px rgba(232,49,42,0.4), 0 1px 0 rgba(255,255,255,0.2) inset;
+      white-space: nowrap;
+      letter-spacing: -0.2px;
+    }
+    button[type="submit"]:hover {
+      filter: brightness(1.08);
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 10px 32px rgba(232,49,42,0.5);
+    }
+    button[type="submit"]:active { transform: scale(0.97); }
+
+    .fine-print {
+      margin-top: 13px;
+      font-size: 11.5px;
+      color: #c4aa8a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .fine-print span { opacity: 0.4; }
+
+    .success {
+      display: none;
+      margin-top: 20px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--green);
+      animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+    .success.show { display: block; }
+
+    /* ── bottom tagline ── */
+    .tagline {
+      margin-top: 36px;
+      font-size: 12.5px;
+      color: #c4aa8a;
+      z-index: 2;
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tagline::before, .tagline::after {
+      content: '';
+      width: 32px; height: 1px;
+      background: rgba(196,170,138,0.4);
+    }
+
+    /* ── responsive ── */
+    @media (max-width: 540px) {
+      .card { padding: 44px 24px 40px; border-radius: 28px; }
+      .logo { left: 24px; top: 24px; }
+      input[type="email"] { width: 100%; }
+      form { flex-direction: column; align-items: center; }
+      .two-col { flex-direction: column; }
+      .col-divider { width: auto; height: 1.5px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="food-bg" id="foodBg"></div>
+  <div class="logo">SnagIt <div class="logo-dot"></div></div>
+
+  <div class="card">
+
+    <div class="plate-wrap">
+      <div class="plate-ring"></div>
+      <div class="plate" id="plate">🍔</div>
+      <div class="deal-tag" id="dealTag">40% OFF 🔥</div>
+    </div>
+
+    <h1>Snag a <em>deal.</em><br>Save <span class="yellow">big.</span></h1>
+
+    <p class="sub">
+      Real-time discounts at local restaurants & bakeries during their slow hours — fresh food, less waste, nobody overpays.
+    </p>
+
+    <!-- scrolling deal ticker -->
+    <div class="ticker-wrap">
+      <div class="ticker" id="ticker"></div>
+    </div>
+
+    <!-- two-col pros -->
+    <div class="two-col">
+      <div class="col">
+        <div class="col-label">🏪 Restaurants</div>
+        <div class="col-item"><span class="check">✓</span> Fill slow hours with real customers</div>
+        <div class="col-item"><span class="check">✓</span> Cut food waste & idle overhead</div>
+        <div class="col-item"><span class="check">✓</span> You set the deal, we do the reach</div>
+      </div>
+      <div class="col-divider"></div>
+      <div class="col">
+        <div class="col-label">🛍️ Customers</div>
+        <div class="col-item"><span class="check">✓</span> Real discounts, not fake markups</div>
+        <div class="col-item"><span class="check">✓</span> Local spots near you, updated live</div>
+        <div class="col-item"><span class="check">✓</span> Always 100% free to use</div>
+      </div>
+    </div>
+
+    <form onsubmit="handleSubmit(event)">
+      <input type="email" placeholder="your@email.com" required />
+      <button type="submit">Get Early Access 🍽️</button>
+    </form>
+    <p class="fine-print">Free to join <span>·</span> No spam <span>·</span> Unsubscribe anytime</p>
+    <p class="success" id="success">🎉 You're in! Get ready to eat well for less.</p>
+
+  </div>
+
+  <p class="tagline">Turning slow hours into great meals since 2025</p>
+
+  <script>
+    // drifting food bg
+    const emojis = ['🍕','🍔','🌮','🍜','🥐','🧁','🍣','🥗','🍩','🌯','🍱','🥪','🍛','🥞','🧆','🫔','🥙','🍤'];
+    const bg = document.getElementById('foodBg');
+    for (let i = 0; i < 20; i++) {
+      const s = document.createElement('span');
+      s.textContent = emojis[i % emojis.length];
+      s.style.left = (Math.random() * 105 - 2) + 'vw';
+      s.style.animationDuration = (16 + Math.random() * 20) + 's';
+      s.style.animationDelay = (-Math.random() * 24) + 's';
+      s.style.fontSize = (28 + Math.random() * 32) + 'px';
+      bg.appendChild(s);
+    }
+
+    // plate & deal cycling
+    const plates   = ['🍔','🍕','🌮','🥐','🍜','🧁','🍣','🥞','🥗'];
+    const deals    = ['40% OFF 🔥','50% OFF 🎉','Buy 1 Get 1','30% OFF 😍','Half Price!'];
+    let pi = 0;
+    setInterval(() => {
+      pi = (pi + 1) % plates.length;
+      const el = document.getElementById('plate');
+      el.style.transform = 'scale(0.7) rotate(-10deg)';
+      el.style.opacity = '0';
+      setTimeout(() => {
+        el.textContent = plates[pi];
+        el.style.transition = 'transform 0.35s cubic-bezier(0.34,1.56,0.64,1), opacity 0.25s';
+        el.style.transform = '';
+        el.style.opacity = '1';
+      }, 250);
+      document.getElementById('dealTag').textContent = deals[pi % deals.length];
+    }, 2000);
+
+    // ticker deals
+    const tickerDeals = [
+      { emoji: '🍔', name: 'Burger Joint', pct: '45%' },
+      { emoji: '🌮', name: 'Taco Truck',   pct: '30%' },
+      { emoji: '🍣', name: 'Sushi Bar',    pct: '50%' },
+      { emoji: '🥐', name: 'Patisserie',   pct: '40%' },
+      { emoji: '🍜', name: 'Ramen Shop',   pct: '35%' },
+      { emoji: '🧋', name: 'Boba Shop',    pct: '25%' },
+      { emoji: '🍕', name: 'Pizza Place',  pct: '50%' },
+      { emoji: '🥞', name: 'Brunch Spot',  pct: '30%' },
+    ];
+    const ticker = document.getElementById('ticker');
+    // duplicate for seamless loop
+    [...tickerDeals, ...tickerDeals].forEach(d => {
+      const item = document.createElement('div');
+      item.className = 'tick-item';
+      item.innerHTML = `${d.emoji} ${d.name} <span class="pct">-${d.pct}</span>`;
+      ticker.appendChild(item);
+    });
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      e.target.style.display = 'none';
+      document.querySelector('.fine-print').style.display = 'none';
+      document.getElementById('success').classList.add('show');
+    }
+  </script>
+
+</body>
+</html>
