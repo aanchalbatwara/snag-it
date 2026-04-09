@@ -9,44 +9,65 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --red:    #E8312A;
-      --red2:   #FF4F47;
-      --yellow: #FFB703;
-      --yellow2:#FFCA3A;
-      --cream:  #FFF8EE;
-      --cream2: #FFF3E0;
-      --dark:   #1A0A00;
-      --muted:  #7A5C3A;
-      --green:  #2A9D3F;
+      --red:    #2D6A4F;
+      --red2:   #40916C;
+      --yellow: #95D5B2;
+      --yellow2:#B7E4C7;
+      --cream:  #F0F7F1;
+      --cream2: #E8F5E9;
+      --dark:   #1B3A2D;
+      --muted:  #52796F;
+      --green:  #1B4332;
+      --white:  #ffffff;
     }
+
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: 'DM Sans', sans-serif;
       background: var(--cream);
       color: var(--dark);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 56px 24px 64px;
-      position: relative;
+      overflow-x: hidden;
     }
 
-    /* ── textured background ── */
-    body::before {
-      content: '';
+    /* ── NAV ── */
+    nav {
       position: fixed;
-      inset: 0;
-      background-image:
-        radial-gradient(circle at 18% 22%, rgba(255,183,3,0.18) 0%, transparent 45%),
-        radial-gradient(circle at 82% 75%, rgba(232,49,42,0.13) 0%, transparent 45%),
-        radial-gradient(circle at 55% 10%, rgba(255,183,3,0.1) 0%, transparent 35%);
-      pointer-events: none;
-      z-index: 0;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 56px;
+      background: rgba(240,247,241,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid rgba(27,58,45,0.1);
     }
+    .logo {
+      font-family: 'Fraunces', serif;
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--red);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .logo-dot { width: 8px; height: 8px; background: var(--yellow); border-radius: 50%; }
+    .nav-cta {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      padding: 10px 26px;
+      border-radius: 100px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: filter 0.2s, transform 0.15s;
+    }
+    .nav-cta:hover { filter: brightness(1.1); transform: translateY(-1px); }
 
-    /* ── drifting emojis ── */
+    /* ── drifting bg ── */
     .food-bg {
       position: fixed;
       inset: 0;
@@ -56,116 +77,73 @@
     }
     .food-bg span {
       position: absolute;
-      opacity: 0.1;
+      opacity: 0.08;
       animation: drift linear infinite;
       user-select: none;
-      filter: saturate(1.4);
     }
     @keyframes drift {
-      0%   { transform: translateY(110vh) rotate(0deg) scale(0.8); opacity: 0; }
-      8%   { opacity: 0.1; }
-      92%  { opacity: 0.1; }
-      100% { transform: translateY(-15vh) rotate(30deg) scale(1.1); opacity: 0; }
+      0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+      8%   { opacity: 0.08; }
+      92%  { opacity: 0.08; }
+      100% { transform: translateY(-15vh) rotate(30deg); opacity: 0; }
     }
 
-    /* ── logo ── */
-    .logo {
-      position: absolute;
-      top: 32px; left: 48px;
-      font-size: 26px;
-      font-family: 'Fraunces', serif;
-      font-size: 24px;
-      font-weight: 900;
-      color: var(--red);
-      letter-spacing: -0.5px;
-      z-index: 10;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .logo-dot {
-      width: 8px; height: 8px;
-      background: var(--yellow);
-      border-radius: 50%;
-      box-shadow: 0 0 8px rgba(255,183,3,0.6);
-    }
-
-    /* ── card ── */
-    .card {
-      position: relative;
-      z-index: 2;
-      background: #fff;
-      border-radius: 16px;
-      padding: 56px 64px 56px;
-      max-width: 860px;
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
       width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       text-align: center;
-      box-shadow:
-        0 0 0 1.5px rgba(232,49,42,0.15),
-        0 3px 0 var(--red),
-        0 6px 0 rgba(232,49,42,0.35),
-        0 32px 96px rgba(26,10,0,0.14),
-        0 8px 32px rgba(232,49,42,0.08);
-      animation: popIn 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+      padding: 120px 48px 80px;
+      position: relative;
+      z-index: 1;
+      background:
+        radial-gradient(circle at 15% 25%, rgba(64,145,108,0.2) 0%, transparent 50%),
+        radial-gradient(circle at 85% 75%, rgba(45,106,79,0.13) 0%, transparent 50%),
+        var(--cream);
     }
 
-    @keyframes popIn {
-      from { opacity: 0; transform: scale(0.85) translateY(40px); }
-      to   { opacity: 1; transform: scale(1) translateY(0); }
-    }
-
-    /* ── plate ── */
     .plate-wrap {
       position: relative;
       width: 120px;
       height: 120px;
-      margin: 0 auto 32px;
+      margin: 0 auto 36px;
     }
     .plate-ring {
       position: absolute;
       inset: -8px;
       border-radius: 50%;
-      border: 2.5px dashed rgba(255,183,3,0.4);
+      border: 2.5px dashed rgba(149,213,178,0.4);
       animation: spin 12s linear infinite;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
-
     .plate {
-      width: 120px;
-      height: 120px;
-      background: linear-gradient(135deg, var(--yellow) 0%, var(--yellow2) 100%);
+      width: 120px; height: 120px;
+      background: linear-gradient(135deg, var(--yellow), var(--yellow2));
       border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       font-size: 62px;
-      box-shadow:
-        0 8px 32px rgba(255,183,3,0.5),
-        inset 0 -4px 12px rgba(0,0,0,0.08);
+      box-shadow: 0 8px 32px rgba(149,213,178,0.5);
       animation: wobble 3.5s ease-in-out infinite;
-      transition: transform 0.3s;
       cursor: default;
-      line-height: 1;
     }
-    .plate:hover { transform: scale(1.1) rotate(5deg); }
-
     @keyframes wobble {
       0%, 100% { transform: rotate(-5deg) scale(1); }
       50%       { transform: rotate(5deg) scale(1.07); }
     }
-
     .deal-tag {
       position: absolute;
       top: -6px; right: -20px;
-      background: linear-gradient(135deg, var(--red) 0%, var(--red2) 100%);
+      background: linear-gradient(135deg, var(--red), var(--red2));
       color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.4px;
+      font-size: 11px; font-weight: 700;
       padding: 5px 12px;
       border-radius: 100px;
       transform: rotate(10deg);
-      box-shadow: 0 4px 14px rgba(232,49,42,0.45);
+      box-shadow: 0 4px 14px rgba(45,106,79,0.45);
       white-space: nowrap;
       animation: tagPop 2s ease-in-out infinite;
     }
@@ -174,312 +152,740 @@
       50%       { transform: rotate(10deg) scale(1.08); }
     }
 
-    /* ── headline ── */
     h1 {
       font-family: 'Fraunces', serif;
-      font-size: clamp(46px, 9vw, 76px);
+      font-size: clamp(52px, 8vw, 96px);
       font-weight: 900;
-      letter-spacing: -2.5px;
+      letter-spacing: -3px;
       line-height: 0.96;
       color: var(--dark);
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
     h1 em { color: var(--red); font-style: italic; }
-    h1 .yellow {
-      color: var(--yellow);
-      -webkit-text-stroke: 1.5px #b88000;
-    }
+    h1 .yellow { color: var(--yellow); -webkit-text-stroke: 1.5px #1B4332; }
 
-    /* ── subheading ── */
-    p.sub {
-      font-size: 18px;
+    .hero-sub {
+      font-size: 20px;
       color: var(--muted);
       line-height: 1.65;
-      max-width: 400px;
-      margin: 0 auto 32px;
+      max-width: 520px;
+      margin: 0 auto 40px;
     }
 
-    /* ── scrolling deal ticker ── */
+    /* ticker */
     .ticker-wrap {
       overflow: hidden;
-      margin-bottom: 28px;
-      mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
-      -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+      margin-bottom: 36px;
+      width: 100%;
+      max-width: 700px;
+      mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
     }
     .ticker {
-      display: flex;
-      gap: 12px;
+      display: flex; gap: 12px;
       animation: ticker 22s linear infinite;
       width: max-content;
     }
     .ticker:hover { animation-play-state: paused; }
     @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
     .tick-item {
-      background: var(--cream2);
+      background: #fff;
       border: 1.5px solid rgba(26,10,0,0.07);
       border-radius: 100px;
-      padding: 7px 18px;
-      font-size: 14px;
-      font-weight: 600;
+      padding: 8px 18px;
+      font-size: 14px; font-weight: 600;
       color: var(--muted);
       white-space: nowrap;
-      display: flex;
-      align-items: center;
-      gap: 7px;
+      display: flex; align-items: center; gap: 7px;
       flex-shrink: 0;
     }
     .tick-item .pct {
-      background: var(--red);
-      color: #fff;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 100px;
+      background: var(--red); color: #fff;
+      font-size: 11px; font-weight: 800;
+      padding: 2px 8px; border-radius: 100px;
     }
 
-    /* ── two-col pros ── */
-    .two-col {
-      display: flex;
-      gap: 0;
-      margin-bottom: 32px;
-      text-align: left;
-      border-radius: 22px;
-      overflow: hidden;
-      border: 1.5px solid rgba(26,10,0,0.08);
-      background: var(--cream);
-    }
-    .col { flex: 1; padding: 22px 22px 20px; }
-    .col-divider { width: 1.5px; background: rgba(26,10,0,0.07); flex-shrink: 0; }
-    .col-label {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--dark);
-      margin-bottom: 13px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .col-item {
-      font-size: 14px;
-      color: var(--muted);
-      font-weight: 500;
-      line-height: 1.5;
-      margin-bottom: 8px;
-      display: flex;
-      gap: 7px;
-      align-items: flex-start;
-    }
-    .check { color: var(--green); font-weight: 800; flex-shrink: 0; margin-top: 1px; }
-
-    /* ── form ── */
-    form {
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-      flex-wrap: nowrap;
-    }
-
-    input[type="email"] {
-      padding: 15px 22px;
+    /* hero form */
+    .hero-form { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .hero-form input[type="email"] {
+      padding: 16px 24px;
       border-radius: 100px;
       border: 2px solid rgba(26,10,0,0.1);
-      background: var(--cream);
+      background: #fff;
       color: var(--dark);
       font-family: 'DM Sans', sans-serif;
-      font-size: 15px;
-      width: 320px;
+      font-size: 15px; width: 300px;
       outline: none;
-      transition: border 0.2s, box-shadow 0.2s, background 0.2s;
+      transition: border 0.2s, box-shadow 0.2s;
     }
-    input[type="email"]:focus {
+    .hero-form input[type="email"]:focus {
       border-color: var(--red);
-      background: #fff;
-      box-shadow: 0 0 0 4px rgba(232,49,42,0.1);
+      box-shadow: 0 0 0 4px rgba(45,106,79,0.1);
     }
-    input[type="email"]::placeholder { color: #c4a882; }
-
-    button[type="submit"] {
-      padding: 15px 30px;
+    .hero-form input::placeholder { color: #7a9e8a; }
+    .btn-red {
+      padding: 16px 34px;
       border-radius: 100px;
       border: none;
-      background: linear-gradient(135deg, var(--red) 0%, var(--red2) 100%);
+      background: linear-gradient(135deg, var(--red), var(--red2));
       color: #fff;
       font-family: 'DM Sans', sans-serif;
-      font-size: 15px;
-      font-weight: 700;
+      font-size: 15px; font-weight: 700;
       cursor: pointer;
-      transition: transform 0.15s, box-shadow 0.2s, filter 0.2s;
-      box-shadow: 0 4px 22px rgba(232,49,42,0.4), 0 1px 0 rgba(255,255,255,0.2) inset;
+      transition: filter 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 22px rgba(45,106,79,0.4);
       white-space: nowrap;
-      letter-spacing: -0.2px;
     }
-    button[type="submit"]:hover {
-      filter: brightness(1.08);
-      transform: translateY(-3px) scale(1.02);
-      box-shadow: 0 10px 32px rgba(232,49,42,0.5);
-    }
-    button[type="submit"]:active { transform: scale(0.97); }
+    .btn-red:hover { filter: brightness(1.08); transform: translateY(-3px); box-shadow: 0 10px 32px rgba(45,106,79,0.5); }
+    .fine-print { margin-top: 14px; font-size: 12px; color: #7a9e8a; }
+    .hero-success { display: none; margin-top: 20px; font-size: 16px; font-weight: 700; color: var(--green); }
+    .hero-success.show { display: block; }
 
-    .fine-print {
-      margin-top: 13px;
-      font-size: 11.5px;
-      color: #c4aa8a;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
+    /* ── SECTION SHARED ── */
+    section { width: 100%; position: relative; z-index: 1; }
+    .section-inner { max-width: 1100px; margin: 0 auto; padding: 96px 48px; }
+    .section-tag {
+      font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase; color: var(--red);
+      margin-bottom: 14px;
     }
-    .fine-print span { opacity: 0.4; }
-
-    .success {
-      display: none;
-      margin-top: 20px;
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--green);
-      animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    .section-title {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(36px, 4.5vw, 56px);
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      line-height: 1.05;
+      color: var(--dark);
+      margin-bottom: 56px;
     }
-    .success.show { display: block; }
 
-    /* ── bottom tagline ── */
-    .tagline {
-      margin-top: 36px;
-      font-size: 12.5px;
-      color: #c4aa8a;
-      z-index: 2;
+    /* ── STATS ── */
+    .stats-section { background: var(--dark); }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+    .stat-item {
+      padding: 56px 32px;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.08);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Fraunces', serif;
+      font-size: 56px; font-weight: 900;
+      color: var(--yellow);
+      letter-spacing: -2px; line-height: 1;
+    }
+    .stat-label { font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 10px; line-height: 1.5; }
+
+    /* ── HOW IT WORKS ── */
+    .how-section { background: var(--white); }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+    }
+    .step-card {
+      text-align: center;
+      padding: 40px 32px;
+      border-radius: 24px;
+      background: var(--cream);
+      border: 1.5px solid rgba(26,10,0,0.06);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .step-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(26,10,0,0.1); }
+    .step-icon {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--yellow), var(--yellow2));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 34px;
+      margin: 0 auto 20px;
+      box-shadow: 0 6px 20px rgba(149,213,178,0.35);
+    }
+    .step-num {
+      font-family: 'Fraunces', serif;
+      font-size: 13px; font-weight: 900;
+      color: var(--red);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .step-card h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 22px; font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 10px;
+      letter-spacing: -0.5px;
+    }
+    .step-card p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+    /* ── DEAL CARDS ── */
+    .deals-section { background: var(--cream2); }
+    .deals-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .deal-card {
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1.5px solid rgba(26,10,0,0.07);
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+    .deal-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(26,10,0,0.1); }
+    .deal-card-top {
+      padding: 28px 24px 20px;
+      display: flex; align-items: center; gap: 16px;
+    }
+    .deal-emoji-wrap {
+      width: 60px; height: 60px;
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 30px;
+      flex-shrink: 0;
+    }
+    .deal-card-info h3 { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 800; color: var(--dark); letter-spacing: -0.3px; }
+    .deal-card-info p { font-size: 13px; color: var(--muted); margin-top: 3px; }
+    .deal-card-bottom {
+      padding: 14px 24px;
+      border-top: 1.5px solid rgba(26,10,0,0.06);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .deal-badge {
+      background: linear-gradient(135deg, var(--red), var(--red2));
+      color: #fff;
+      font-size: 13px; font-weight: 800;
+      padding: 5px 14px; border-radius: 100px;
+    }
+    .deal-time { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .deal-snag-btn {
+      background: var(--dark); color: #fff;
+      font-size: 12px; font-weight: 700;
+      padding: 7px 16px; border-radius: 100px;
+      border: none; cursor: pointer;
+      transition: background 0.2s;
+    }
+    .deal-snag-btn:hover { background: var(--red); }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials-section { background: var(--white); }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .testimonial-card {
+      background: var(--cream);
+      border-radius: 20px;
+      padding: 32px 28px;
+      border: 1.5px solid rgba(26,10,0,0.06);
       position: relative;
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
-    .tagline::before, .tagline::after {
-      content: '';
-      width: 32px; height: 1px;
-      background: rgba(196,170,138,0.4);
+    .quote-mark {
+      font-family: 'Fraunces', serif;
+      font-size: 64px; font-weight: 900;
+      color: var(--yellow);
+      line-height: 0.8;
+      margin-bottom: 16px;
+      display: block;
     }
+    .testimonial-card p {
+      font-size: 15px; color: var(--dark);
+      line-height: 1.65; font-style: italic;
+      margin-bottom: 24px;
+    }
+    .testimonial-author {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .author-avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      background: linear-gradient(135deg, var(--yellow), var(--yellow2));
+    }
+    .author-name { font-size: 14px; font-weight: 700; color: var(--dark); }
+    .author-role { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .stars { color: var(--yellow); font-size: 13px; margin-bottom: 12px; letter-spacing: 2px; }
 
-    /* ── responsive ── */
+    /* ── FAQ ── */
+    .faq-section { background: var(--cream2); }
+    .faq-section .section-inner { max-width: 720px; }
+    .faq-item {
+      border-bottom: 1.5px solid rgba(26,10,0,0.08);
+      padding: 24px 0;
+      cursor: pointer;
+    }
+    .faq-item:first-of-type { border-top: 1.5px solid rgba(26,10,0,0.08); }
+    .faq-q {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 17px; font-weight: 700; color: var(--dark);
+      gap: 16px;
+    }
+    .faq-icon {
+      font-size: 20px; color: var(--red);
+      transition: transform 0.3s;
+      flex-shrink: 0;
+      font-style: normal;
+    }
+    .faq-a {
+      font-size: 15px; color: var(--muted);
+      line-height: 1.65;
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.3s;
+    }
+    .faq-item.open .faq-a { max-height: 200px; padding-top: 14px; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+    /* ── BOTTOM CTA ── */
+    .cta-section {
+      background: var(--dark);
+      text-align: center;
+    }
+    .cta-section .section-inner { padding: 96px 48px; }
+    .cta-section h2 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(40px, 6vw, 72px);
+      font-weight: 900;
+      letter-spacing: -2px; line-height: 1.05;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+    .cta-section h2 em { color: var(--yellow); font-style: italic; }
+    .cta-section p { font-size: 17px; color: rgba(255,255,255,0.5); margin-bottom: 40px; }
+    .cta-form { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .cta-form input[type="email"] {
+      padding: 16px 24px;
+      border-radius: 100px;
+      border: 1.5px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px; width: 300px;
+      outline: none;
+      transition: border 0.2s, box-shadow 0.2s;
+    }
+    .cta-form input::placeholder { color: rgba(255,255,255,0.3); }
+    .cta-form input:focus { border-color: var(--yellow); box-shadow: 0 0 0 4px rgba(64,145,108,0.15); }
+    .btn-yellow {
+      padding: 16px 34px;
+      border-radius: 100px; border: none;
+      background: linear-gradient(135deg, var(--yellow), var(--yellow2));
+      color: var(--dark);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px; font-weight: 800;
+      cursor: pointer;
+      transition: filter 0.2s, transform 0.15s;
+      box-shadow: 0 4px 22px rgba(149,213,178,0.35);
+      white-space: nowrap;
+    }
+    .btn-yellow:hover { filter: brightness(1.08); transform: translateY(-3px); }
+    .cta-fine { margin-top: 14px; font-size: 12px; color: rgba(255,255,255,0.25); }
+    .cta-success { display: none; margin-top: 20px; font-size: 16px; font-weight: 700; color: var(--yellow); }
+    .cta-success.show { display: block; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0d1f18;
+      text-align: center;
+      padding: 28px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.25);
+    }
+    footer strong { color: rgba(255,255,255,0.6); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .stats-grid { grid-template-columns: repeat(2,1fr); }
+      .steps-grid { grid-template-columns: 1fr; }
+      .deals-grid { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      nav { padding: 14px 24px; }
+      .section-inner { padding: 64px 24px; }
+    }
     @media (max-width: 540px) {
-      .card { padding: 44px 24px 40px; border-radius: 28px; }
-      .logo { left: 24px; top: 24px; }
-      input[type="email"] { width: 100%; }
-      form { flex-direction: column; align-items: center; }
-      .two-col { flex-direction: column; }
-      .col-divider { width: auto; height: 1.5px; }
+      .hero-form { flex-direction: column; align-items: center; }
+      .hero-form input[type="email"] { width: 100%; }
+      .cta-form { flex-direction: column; align-items: center; }
+      .cta-form input[type="email"] { width: 100%; }
     }
   </style>
 </head>
 <body>
 
-  <div class="food-bg" id="foodBg"></div>
+<div class="food-bg" id="foodBg"></div>
+
+<!-- NAV -->
+<nav>
   <div class="logo">SnagIt <div class="logo-dot"></div></div>
+  <button class="nav-cta" onclick="document.getElementById('hero-email').focus(); document.querySelector('.hero').scrollIntoView({behavior:'smooth'})">Get Early Access</button>
+</nav>
 
-  <div class="card">
-
-    <div class="plate-wrap">
-      <div class="plate-ring"></div>
-      <div class="plate" id="plate">🍔</div>
-      <div class="deal-tag" id="dealTag">40% OFF 🔥</div>
-    </div>
-
-    <h1>Snag a <em>deal.</em><br>Save <span class="yellow">big.</span></h1>
-
-    <p class="sub">
-      Real-time discounts at local restaurants & bakeries during their slow hours — fresh food, less waste, nobody overpays.
-    </p>
-
-    <!-- scrolling deal ticker -->
-    <div class="ticker-wrap">
-      <div class="ticker" id="ticker"></div>
-    </div>
-
-    <!-- two-col pros -->
-    <div class="two-col">
-      <div class="col">
-        <div class="col-label">🏪 Restaurants</div>
-        <div class="col-item"><span class="check">✓</span> Fill slow hours with real customers</div>
-        <div class="col-item"><span class="check">✓</span> Cut food waste & idle overhead</div>
-        <div class="col-item"><span class="check">✓</span> You set the deal, we do the reach</div>
-      </div>
-      <div class="col-divider"></div>
-      <div class="col">
-        <div class="col-label">🛍️ Customers</div>
-        <div class="col-item"><span class="check">✓</span> Real discounts, not fake markups</div>
-        <div class="col-item"><span class="check">✓</span> Local spots near you, updated live</div>
-        <div class="col-item"><span class="check">✓</span> Always 100% free to use</div>
-      </div>
-    </div>
-
-    <form onsubmit="handleSubmit(event)">
-      <input type="email" placeholder="your@email.com" required />
-      <button type="submit">Get Early Access 🍽️</button>
-    </form>
-    <p class="fine-print">Free to join <span>·</span> No spam <span>·</span> Unsubscribe anytime</p>
-    <p class="success" id="success">🎉 You're in! Get ready to eat well for less.</p>
-
+<!-- HERO -->
+<section class="hero">
+  <div class="plate-wrap">
+    <div class="plate-ring"></div>
+    <div class="plate" id="plate">🍔</div>
+    <div class="deal-tag" id="dealTag">40% OFF 🔥</div>
   </div>
 
-  <p class="tagline">Turning slow hours into great meals since 2025</p>
+  <h1>Snag a <em>deal.</em><br>Save <span class="yellow">big.</span></h1>
 
-  <script>
-    // drifting food bg
-    const emojis = ['🍕','🍔','🌮','🍜','🥐','🧁','🍣','🥗','🍩','🌯','🍱','🥪','🍛','🥞','🧆','🫔','🥙','🍤'];
-    const bg = document.getElementById('foodBg');
-    for (let i = 0; i < 20; i++) {
-      const s = document.createElement('span');
-      s.textContent = emojis[i % emojis.length];
-      s.style.left = (Math.random() * 105 - 2) + 'vw';
-      s.style.animationDuration = (16 + Math.random() * 20) + 's';
-      s.style.animationDelay = (-Math.random() * 24) + 's';
-      s.style.fontSize = (28 + Math.random() * 32) + 'px';
-      bg.appendChild(s);
-    }
+  <p class="hero-sub">Real-time discounts at local restaurants & bakeries during their slow hours — fresh food, less waste, nobody overpays.</p>
 
-    // plate & deal cycling
-    const plates   = ['🍔','🍕','🌮','🥐','🍜','🧁','🍣','🥞','🥗'];
-    const deals    = ['40% OFF 🔥','50% OFF 🎉','Buy 1 Get 1','30% OFF 😍','Half Price!'];
-    let pi = 0;
-    setInterval(() => {
-      pi = (pi + 1) % plates.length;
-      const el = document.getElementById('plate');
-      el.style.transform = 'scale(0.7) rotate(-10deg)';
-      el.style.opacity = '0';
-      setTimeout(() => {
-        el.textContent = plates[pi];
-        el.style.transition = 'transform 0.35s cubic-bezier(0.34,1.56,0.64,1), opacity 0.25s';
-        el.style.transform = '';
-        el.style.opacity = '1';
-      }, 250);
-      document.getElementById('dealTag').textContent = deals[pi % deals.length];
-    }, 2000);
+  <div class="ticker-wrap">
+    <div class="ticker" id="ticker"></div>
+  </div>
 
-    // ticker deals
-    const tickerDeals = [
-      { emoji: '🍔', name: 'Burger Joint', pct: '45%' },
-      { emoji: '🌮', name: 'Taco Truck',   pct: '30%' },
-      { emoji: '🍣', name: 'Sushi Bar',    pct: '50%' },
-      { emoji: '🥐', name: 'Patisserie',   pct: '40%' },
-      { emoji: '🍜', name: 'Ramen Shop',   pct: '35%' },
-      { emoji: '🧋', name: 'Boba Shop',    pct: '25%' },
-      { emoji: '🍕', name: 'Pizza Place',  pct: '50%' },
-      { emoji: '🥞', name: 'Brunch Spot',  pct: '30%' },
-    ];
-    const ticker = document.getElementById('ticker');
-    // duplicate for seamless loop
-    [...tickerDeals, ...tickerDeals].forEach(d => {
-      const item = document.createElement('div');
-      item.className = 'tick-item';
-      item.innerHTML = `${d.emoji} ${d.name} <span class="pct">-${d.pct}</span>`;
-      ticker.appendChild(item);
+  <form class="hero-form" onsubmit="handleHeroSubmit(event)">
+    <input type="email" id="hero-email" placeholder="your@email.com" required />
+    <button type="submit" class="btn-red">Get Early Access 🍽️</button>
+  </form>
+  <p class="fine-print">Free to join · No spam · Unsubscribe anytime</p>
+  <p class="hero-success" id="hero-success">🎉 You're in! Get ready to eat well for less.</p>
+</section>
+
+<!-- STATS -->
+<section class="stats-section">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-num">77%</div>
+      <div class="stat-label">of people would dine off-peak for a discount</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">80%</div>
+      <div class="stat-label">of adults say they'd use off-peak deals</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">7.5hrs</div>
+      <div class="stat-label">lost per week at the average independent restaurant</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">50%</div>
+      <div class="stat-label">of restaurants close within 5 years</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section">
+  <div class="section-inner">
+    <div class="section-tag">How It Works</div>
+    <h2 class="section-title">Three steps. That's it.</h2>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-icon">📍</div>
+        <div class="step-num">Step 01</div>
+        <h3>Open SnagIt</h3>
+        <p>See real-time deals at restaurants and bakeries near you, updated throughout the day as slow hours hit.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-icon">🏷️</div>
+        <div class="step-num">Step 02</div>
+        <h3>Claim a deal</h3>
+        <p>Tap to claim the offer that fits your schedule. No promo codes, no printing — just tap and you're good.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-icon">🍽️</div>
+        <div class="step-num">Step 03</div>
+        <h3>Show up & eat</h3>
+        <p>Walk in, show your SnagIt confirmation, and enjoy great food at a discount. Support local while you're at it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEAL CARDS -->
+<section class="deals-section">
+  <div class="section-inner">
+    <div class="section-tag">Live Deals</div>
+    <h2 class="section-title">What's available right now 👀</h2>
+    <div class="deals-grid">
+      <div class="deal-card">
+        <div class="deal-card-top">
+          <div class="deal-emoji-wrap" style="background:#E8F5E9;">🍔</div>
+          <div class="deal-card-info">
+            <h3>Joe's Burger Joint</h3>
+            <p>0.4 miles away · Open now</p>
+          </div>
+        </div>
+        <div class="deal-card-bottom">
+          <div>
+            <div class="deal-badge">45% OFF</div>
+          </div>
+          <div class="deal-time">⏰ Today 2–5 PM</div>
+          <button class="deal-snag-btn">Snag it</button>
+        </div>
+      </div>
+      <div class="deal-card">
+        <div class="deal-card-top">
+          <div class="deal-emoji-wrap" style="background:#F0F7F1;">🥐</div>
+          <div class="deal-card-info">
+            <h3>Belle Patisserie</h3>
+            <p>0.8 miles away · Open now</p>
+          </div>
+        </div>
+        <div class="deal-card-bottom">
+          <div>
+            <div class="deal-badge">Buy 1 Get 1</div>
+          </div>
+          <div class="deal-time">⏰ Today 3–6 PM</div>
+          <button class="deal-snag-btn">Snag it</button>
+        </div>
+      </div>
+      <div class="deal-card">
+        <div class="deal-card-top">
+          <div class="deal-emoji-wrap" style="background:#D8F3DC;">🍣</div>
+          <div class="deal-card-info">
+            <h3>Sakura Sushi Bar</h3>
+            <p>1.2 miles away · Open now</p>
+          </div>
+        </div>
+        <div class="deal-card-bottom">
+          <div>
+            <div class="deal-badge">50% OFF</div>
+          </div>
+          <div class="deal-time">⏰ Today 2–4 PM</div>
+          <button class="deal-snag-btn">Snag it</button>
+        </div>
+      </div>
+      <div class="deal-card">
+        <div class="deal-card-top">
+          <div class="deal-emoji-wrap" style="background:#E8F5E9;">🧋</div>
+          <div class="deal-card-info">
+            <h3>Boba Bliss</h3>
+            <p>0.2 miles away · Open now</p>
+          </div>
+        </div>
+        <div class="deal-card-bottom">
+          <div>
+            <div class="deal-badge">30% OFF</div>
+          </div>
+          <div class="deal-time">⏰ Today 1–4 PM</div>
+          <button class="deal-snag-btn">Snag it</button>
+        </div>
+      </div>
+      <div class="deal-card">
+        <div class="deal-card-top">
+          <div class="deal-emoji-wrap" style="background:#F0F7F1;">🍜</div>
+          <div class="deal-card-info">
+            <h3>Tanaka Ramen</h3>
+            <p>1.0 miles away · Open now</p>
+          </div>
+        </div>
+        <div class="deal-card-bottom">
+          <div>
+            <div class="deal-badge">35% OFF</div>
+          </div>
+          <div class="deal-time">⏰ Today 3–5 PM</div>
+          <button class="deal-snag-btn">Snag it</button>
+        </div>
+      </div>
+      <div class="deal-card">
+        <div class="deal-card-top">
+          <div class="deal-emoji-wrap" style="background:#E8F5E9;">🌮</div>
+          <div class="deal-card-info">
+            <h3>El Fuego Taco Truck</h3>
+            <p>0.6 miles away · Open now</p>
+          </div>
+        </div>
+        <div class="deal-card-bottom">
+          <div>
+            <div class="deal-badge">40% OFF</div>
+          </div>
+          <div class="deal-time">⏰ Today 2–5 PM</div>
+          <button class="deal-snag-btn">Snag it</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div class="section-inner">
+    <div class="section-tag">What People Are Saying</div>
+    <h2 class="section-title">Early fans are already hooked.</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <span class="quote-mark">"</span>
+        <div class="stars">★★★★★</div>
+        <p>I saved $18 on sushi just by going at 3pm instead of 6pm. Same food, same restaurant — half the price. SnagIt is genuinely a game changer.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">👩</div>
+          <div>
+            <div class="author-name">Maya R.</div>
+            <div class="author-role">College student, Seattle</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <span class="quote-mark">"</span>
+        <div class="stars">★★★★★</div>
+        <p>Tuesday afternoons used to be dead for us. Since listing on SnagIt we're actually seeing customers walk in during those hours. It pays for itself.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">👨‍🍳</div>
+          <div>
+            <div class="author-name">Carlos M.</div>
+            <div class="author-role">Owner, El Fuego Taco Truck</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <span class="quote-mark">"</span>
+        <div class="stars">★★★★★</div>
+        <p>I open SnagIt almost every day now to see what deals are nearby. It's like a treasure hunt but for food. Found my new favorite ramen spot this way.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">🧑</div>
+          <div>
+            <div class="author-name">Jordan T.</div>
+            <div class="author-role">Foodie & deal hunter, Redmond</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="section-inner">
+    <div class="section-tag">FAQ</div>
+    <h2 class="section-title">Got questions? We've got answers.</h2>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">Is SnagIt free to use as a customer? <i class="faq-icon">+</i></div>
+      <div class="faq-a">Yes — 100% free for customers, always. You pay the discounted price directly to the restaurant. SnagIt never adds fees on top of your order.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">How does SnagIt make money? <i class="faq-icon">+</i></div>
+      <div class="faq-a">SnagIt charges restaurants a small commission only when a deal is successfully redeemed. No deal, no charge — so restaurants only pay when it actually works for them.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">How do restaurants set their deals? <i class="faq-icon">+</i></div>
+      <div class="faq-a">Restaurants log in to the SnagIt dashboard and set exactly what they want to offer, during which hours, and for how many customers. They're always in full control.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">Are the discounts real, or are prices marked up first? <i class="faq-icon">+</i></div>
+      <div class="faq-a">All deals are verified against the restaurant's normal menu prices. SnagIt does not allow inflated "original" prices — what you see is a genuine discount off the real price.</div>
+    </div>
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q">When does SnagIt launch? <i class="faq-icon">+</i></div>
+      <div class="faq-a">We're currently in early access and building our list of restaurants and customers. Sign up above to be first in line when we launch in your city!</div>
+    </div>
+  </div>
+</section>
+
+<!-- BOTTOM CTA -->
+<section class="cta-section">
+  <div class="section-inner">
+    <h2>Ready to <em>snag</em><br>your next meal deal?</h2>
+    <p>Join hundreds of early members already signed up. It's free.</p>
+    <form class="cta-form" onsubmit="handleCtaSubmit(event)">
+      <input type="email" placeholder="your@email.com" required />
+      <button type="submit" class="btn-yellow">Get Early Access 🍽️</button>
+    </form>
+    <p class="cta-fine">Free to join · No spam · Unsubscribe anytime</p>
+    <p class="cta-success" id="cta-success">🎉 You're in! Get ready to eat well for less.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>SnagIt</strong> · Turning slow hours into great meals · Built with 🧡 in Washington
+</footer>
+
+<script>
+  // drifting food bg
+  const emojis = ['🍕','🍔','🌮','🍜','🥐','🧁','🍣','🥗','🍩','🌯','🍱','🥪','🍛','🥞','🧆','🫔','🥙','🍤'];
+  const bg = document.getElementById('foodBg');
+  for (let i = 0; i < 20; i++) {
+    const s = document.createElement('span');
+    s.textContent = emojis[i % emojis.length];
+    s.style.left = (Math.random() * 105 - 2) + 'vw';
+    s.style.animationDuration = (16 + Math.random() * 20) + 's';
+    s.style.animationDelay = (-Math.random() * 24) + 's';
+    s.style.fontSize = (28 + Math.random() * 32) + 'px';
+    bg.appendChild(s);
+  }
+
+  // plate cycling
+  const plates = ['🍔','🍕','🌮','🥐','🍜','🧁','🍣','🥞','🥗'];
+  const deals  = ['40% OFF 🔥','50% OFF 🎉','Buy 1 Get 1','30% OFF 😍','Half Price!'];
+  let pi = 0;
+  setInterval(() => {
+    pi = (pi + 1) % plates.length;
+    const el = document.getElementById('plate');
+    el.style.opacity = '0';
+    el.style.transform = 'scale(0.7)';
+    setTimeout(() => {
+      el.textContent = plates[pi];
+      el.style.transition = 'opacity 0.3s, transform 0.4s cubic-bezier(0.34,1.56,0.64,1)';
+      el.style.opacity = '1';
+      el.style.transform = '';
+    }, 250);
+    document.getElementById('dealTag').textContent = deals[pi % deals.length];
+  }, 2200);
+
+  // ticker
+  const tickerDeals = [
+    { emoji: '🍔', name: "Joe's Burger Joint", pct: '45%' },
+    { emoji: '🌮', name: 'El Fuego Taco Truck', pct: '40%' },
+    { emoji: '🍣', name: 'Sakura Sushi Bar',    pct: '50%' },
+    { emoji: '🥐', name: 'Belle Patisserie',    pct: 'BOGO' },
+    { emoji: '🍜', name: 'Tanaka Ramen',        pct: '35%' },
+    { emoji: '🧋', name: 'Boba Bliss',          pct: '30%' },
+    { emoji: '🍕', name: 'Slice of Life Pizza', pct: '50%' },
+    { emoji: '🥞', name: 'Morning Glory Diner', pct: '25%' },
+  ];
+  const ticker = document.getElementById('ticker');
+  [...tickerDeals, ...tickerDeals].forEach(d => {
+    const item = document.createElement('div');
+    item.className = 'tick-item';
+    item.innerHTML = `${d.emoji} ${d.name} <span class="pct">-${d.pct}</span>`;
+    ticker.appendChild(item);
+  });
+
+  // scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
     });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.step-card, .deal-card, .testimonial-card, .stat-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(28px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
 
-    function handleSubmit(e) {
-      e.preventDefault();
-      e.target.style.display = 'none';
-      document.querySelector('.fine-print').style.display = 'none';
-      document.getElementById('success').classList.add('show');
-    }
-  </script>
+  // FAQ
+  function toggleFaq(item) {
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  }
 
+  // forms
+  function handleHeroSubmit(e) {
+    e.preventDefault();
+    e.target.style.display = 'none';
+    document.querySelector('.fine-print').style.display = 'none';
+    document.getElementById('hero-success').classList.add('show');
+  }
+  function handleCtaSubmit(e) {
+    e.preventDefault();
+    e.target.style.display = 'none';
+    document.querySelector('.cta-fine').style.display = 'none';
+    document.getElementById('cta-success').classList.add('show');
+  }
+</script>
 </body>
 </html>
